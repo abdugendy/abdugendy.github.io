@@ -77,16 +77,22 @@ main{overflow-x:clip}
 
 /* تواصل: اللوجو في دايرة إزاز، وضوء ذهبي على حواف الشاشة */
 #call{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--ivory);overflow:hidden}#call::backdrop{background:none}#call[open]{display:grid;place-items:center}
-.ck{position:fixed;inset:0;background:linear-gradient(180deg,#060403b8,#060403d6 60%,#060403eb);-webkit-backdrop-filter:blur(44px) saturate(1.25);backdrop-filter:blur(44px) saturate(1.25)}
+/* الصفحة تفضل واضحة ورا التواصل، والضباب على الحواف بس */
+.ck{position:fixed;inset:0;background:radial-gradient(90% 62% at 50% 74%,#060403b0,#06040300),#060403b3}
+#call::before{--b:clamp(54px,9vmin,120px);content:"";position:fixed;inset:0;pointer-events:none;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);-webkit-mask:linear-gradient(90deg,#000,#0000 var(--b),#0000 calc(100% - var(--b)),#000),linear-gradient(#000,#0000 var(--b),#0000 calc(100% - var(--b)),#000);mask:linear-gradient(90deg,#000,#0000 var(--b),#0000 calc(100% - var(--b)),#000),linear-gradient(#000,#0000 var(--b),#0000 calc(100% - var(--b)),#000);animation:rimin .6s ease-out backwards;transition:opacity .22s}@keyframes rimin{from{opacity:0}}#call.shut::before{opacity:0}
 /* الضوء يوصل لآخر الشاشة: مكان شريط التمرير يختفي والصفحة تفضل بنفس عرضها */
 .full{scrollbar-gutter:auto}.full body{padding-right:var(--gap)}
+/* كلام الواجهة يختفي وقت التواصل عشان ما يزاحمش الزراير، والصورة تفضل واضحة */
+.asking :is(#gl,.name,.role,.cta){opacity:0!important;transition:opacity .35s}
 #edge{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .plain::after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 0 2px #ffe9a8,inset 0 0 34px 6px #ffb90dcc,inset 0 0 110px 10px #ff9d0a80}
 .cz{--o:clamp(140px,21svh,196px);position:relative;align-self:end;display:flex;flex-direction:column;align-items:center;padding:0 26px max(clamp(26px,5.4svh,56px),env(safe-area-inset-bottom));text-align:center}
-.orb{order:3;display:grid;place-items:center;width:var(--o);height:var(--o);flex:none;margin-top:clamp(30px,5.6svh,60px);background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 34px 70px -26px #ff9d1e6b,0 0 120px -30px #ffb23a59}
-.orb::after{padding:1px;opacity:.75}.orb.dull{background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffb90d 38%,#a35b00 74%,#2a1500)}.orb.dull canvas{display:none}
+.orb{order:3;display:grid;place-items:center;width:var(--o);height:var(--o);flex:none;margin-top:clamp(30px,5.6svh,60px);background:none;-webkit-backdrop-filter:blur(3px) saturate(1.5) brightness(1.3);backdrop-filter:blur(3px) saturate(1.5) brightness(1.3);box-shadow:0 30px 60px -22px #000c,inset 0 1px 1px #ffffff66,inset 0 -1px 2px #ffd98a59}
+.orb::after{padding:1px;opacity:.9}.orb.dull{background:radial-gradient(circle at 50% 50%,#ffb90d38,#ffb90d00 62%),linear-gradient(160deg,#ffffff2e,#ffffff08 45%,#ffd98a24)}.orb.dull canvas{display:none}
 .orb canvas{position:absolute!important;inset:0;width:100%;height:100%;border-radius:50%}
-.orb svg{position:relative;width:50%;height:auto;color:#fffdf8;margin-top:5%;filter:drop-shadow(0 2px 10px #1a0c0099)}
+/* ديب جلو: نفس اللوجو بطبقات ضوء، القريبة قوية والبعيدة واسعة وهادية */
+.orb svg{position:relative;grid-area:1/1;width:54%;height:auto;margin-top:5%;overflow:visible;color:#fffaf0;filter:drop-shadow(0 0 1.5px #fff1c9)}
+.orb .dg{color:#ffb21f;pointer-events:none}.orb .g1{filter:blur(4px);color:#ffc85a}.orb .g2{filter:blur(12px);color:#ff9f1a}.orb .g3{filter:blur(30px);color:#ff7d0a;scale:1.5}
 .cq{font-size:clamp(29px,3vw,44px);line-height:1.4}
 .ways{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(18px,3svh,30px);font-size:clamp(20px,1.5vw,23px)}.ways .ic{font-size:1.25em;margin-inline-end:.55em}.ways a{display:flex;align-items:center;height:64px;padding:0 30px 0 34px;line-height:1;background:linear-gradient(180deg,#ffffff26,#ffffff12);box-shadow:0 20px 50px -20px #000c,inset 0 1px 1px #ffffff3d,inset 0 -1px 1px #ffffff14}.ways .gl::after{padding:1px;opacity:.6}
 @media(hover:hover){.ways a:hover{color:var(--sun)}}

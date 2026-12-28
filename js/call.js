@@ -1,4 +1,4 @@
-// «تواصل»: كرة ضوء سايل، وضوء ذهبي على حواف الشاشة، ونغمة قصيرة مؤلفة للموقع
+// «تواصل»: كرة زجاج سايل جوّاها اللوجو، وضوء ذهبي على حواف الشاشة، ونغمة قصيرة مؤلفة للموقع
 window.Call = (() => {
   'use strict';
   const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
@@ -17,29 +17,22 @@ void main(){
   col=mix(col*mix(vec3(.92,.72,.5),vec3(1.),near),vec3(1.,.96,.86),line*.8);
   gl_FragColor=vec4(col*a+grain(gl_FragCoord.xy)*.007*a,a);
 }`;
-  // الكرة: طبقات ضوء حريرية، كل طبقة لها حافة نظيفة وتذوب بعدها، جوّه كرة إزاز
+  // الكرة: زجاج شفاف فقط. لمعة على الحافة وسُمك خفيف، وضوء اللوجو ينعكس من جوّه
   const BALL = `precision highp float;
 uniform vec2 R;uniform float T,A,P,S;
 float grain(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453)-.5;}
-vec3 veil(vec2 q,float a,float o,float b,float t,float soft,float len,vec3 c){
-  vec2 d=vec2(cos(a),sin(a)),n=vec2(-d.y,d.x);float x=dot(q,d),y=dot(q,n)+o+b*sin(x*2.1+t)+b*.45*sin(x*3.7-t*1.3);
-  return c*smoothstep(0.,soft,y)*exp(-max(0.,y)*len)*(.62+.38*cos(x*1.5+t*.7));
-}
+float arc(vec2 n,float a,float w){return pow(max(0.,dot(n,vec2(cos(a),sin(a)))),w);}
 void main(){
   float px=2.2/R.x;vec2 p=(gl_FragCoord.xy/R*2.-1.)*(1.+px);float r=length(p),k=1.-smoothstep(1.-px*1.4,1.,r),z=sqrt(max(0.,1.-r*r));
-  vec2 q=p*(.70+.42*r*r);float t=T*.55;
-  vec3 L=veil(q,t*.42+.4,.10,.20,t*1.1,.05,2.0,vec3(.92,.36,.05));
-  L+=veil(q,-t*.33+2.3,.06,.24,t*.9+1.7,.035,2.7,vec3(1.,.62,.13));
-  L+=veil(q,t*.27+4.1,.02,.22,t*1.2+3.1,.025,3.6,vec3(1.,.80,.40));
-  L+=veil(q,-t*.38+5.4,-.06,.18,t*.8+4.4,.02,5.2,vec3(1.,.93,.76))*.8;
-  L*=(1.05+P*.6)*(1.-smoothstep(.62,1.04,r)*.75);
-  L*=1.-.36*exp(-dot(p*vec2(1.25,2.3),p*vec2(1.25,2.3))*1.6);
-  vec3 col=vec3(.030,.017,.009)+L*.92;col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
-  float f=pow(1.-z,2.6),up=smoothstep(-.35,1.,dot(p,normalize(vec2(-.45,.9)))),dn=smoothstep(.1,1.,dot(p,normalize(vec2(.35,-.94))));
-  col+=vec3(1.,.95,.86)*f*up*.62+vec3(1.,.66,.22)*f*dn*.75;
-  vec2 g=(p-vec2(-.10,.70))*vec2(1.25,3.6);col+=vec3(1.,.97,.92)*.30*exp(-dot(g,g)*1.5);
-  float a=k*clamp(.70+.30*max(col.r,f),0.,1.);
-  gl_FragColor=vec4((min(col,1.)+grain(gl_FragCoord.xy)*.012)*a,a)*A;
+  vec2 n=p/max(r,.001);float t=sin(T*.5)*.22,f=pow(1.-z,2.4);
+  float line=smoothstep(.93,.985,r),ring=exp(-pow((r-.86)/.055,2.));
+  vec3 c=vec3(1.,.98,.94)*(f*(.10+.62*arc(n,2.05+t,3.))+line*(.10+.75*arc(n,2.05+t,5.)));
+  c+=vec3(1.,.74,.32)*(f*.55*arc(n,-1.05+t,2.5)+line*.65*arc(n,-1.05+t,4.)+ring*.16*arc(n,-1.05+t,2.));
+  vec2 g=(p-vec2(-.12+t*.2,.74))*vec2(1.5,5.2);c+=vec3(1.,.98,.95)*.26*exp(-dot(g,g));
+  vec2 l=p*vec2(1.05,1.75);float s=exp(-dot(l,l)*2.1);c+=vec3(1.,.60,.12)*s*(.20+.22*P)+vec3(1.,.66,.2)*f*.16*(1.+P);
+  float shade=.20*ring*(1.-arc(n,2.05,1.)*.6)+.05;
+  float a=clamp(max(max(c.r,c.g),c.b)+shade,0.,1.);
+  gl_FragColor=vec4((min(c,1.)+grain(gl_FragCoord.xy)*.008*a)*k,a*k)*A;
 }`;
   const light = (cv, FS, fit, a0 = 0) => {
     let g = null, U = {}, raf = 0, t0 = 0, goal = 0, amp = 0, last = 0, pulse = 0, still = false;

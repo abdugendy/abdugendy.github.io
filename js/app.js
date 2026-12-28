@@ -463,14 +463,14 @@
   const call = $('call');
   if (call && window.Call && call.showModal) {
     const orb = $('orb'), dim = $('ck'), glow = Call.glow($('edge')), ball = Call.ball($('ball')); let src0 = null, back1 = false, bye = false; call.classList.toggle('plain', !glow.ok); orb.classList.toggle('dull', !ball.ok);
-    const beat = () => { glow.beat(); ball.beat(); if (moving) orb.animate({ scale: [1, 1.045, 1] }, { duration: 1200, easing: 'cubic-bezier(.45,0,.25,1)' }); };
+    const beat = () => { glow.beat(); ball.beat(); if (moving) orb.animate({ scale: [1, 1.045, 1] }, { duration: 1200, easing: 'cubic-bezier(.45,0,.25,1)' }); if (moving) orb.querySelectorAll('.dg').forEach(e => e.animate({ filter: [getComputedStyle(e).filter, getComputedStyle(e).filter + ' brightness(1.7)', getComputedStyle(e).filter] }, { duration: 1400, easing: 'ease-out' })); };
     const enter = b => {
-      if (call.open) return; src0 = b; bye = false; Call.chime(true); hold(true); const gap = innerWidth - document.body.offsetWidth; root.classList.add('lock'); if (gap > 0) { root.style.setProperty('--gap', gap + 'px'); root.classList.add('full'); } call.classList.remove('shut'); call.showModal(); history.pushState(null, '', '#contact'); back1 = true; orb.focus({ preventScroll: true }); glow.on(!moving); ball.on(!moving);
+      if (call.open) return; src0 = b; bye = false; Call.chime(true); hold(true); const gap = innerWidth - document.body.offsetWidth; root.classList.add('lock', 'asking'); if (gap > 0) { root.style.setProperty('--gap', gap + 'px'); root.classList.add('full'); } call.classList.remove('shut'); call.showModal(); history.pushState(null, '', '#contact'); back1 = true; orb.focus({ preventScroll: true }); glow.on(!moving); ball.on(!moving);
       if (!moving) return; dim.animate({ opacity: [0, 1] }, { duration: 520, easing: 'ease-out' });
       orb.animate({ transform: ['translateY(38%) scale(.4)', 'none'], filter: ['blur(16px)', 'blur(0)'] }, { duration: 1150, easing: SP }); orb.animate({ opacity: [0, 1] }, { duration: 260, easing: 'ease-out' });
     };
-    const leave = () => { if (!call.open || bye) return; bye = true; Call.chime(false); glow.off(); const end = () => { if (call.open) call.close(); }; if (!moving) return end(); call.classList.add('shut'); dim.animate({ opacity: [1, 0] }, { duration: 420, easing: 'ease-in-out', fill: 'forwards' }).finished.then(end, end); orb.animate({ transform: ['none', 'translateY(26%) scale(.55)'], filter: ['blur(0)', 'blur(14px)'], opacity: [1, 0] }, { duration: 340, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }); };
-    call.addEventListener('close', () => { root.classList.remove('full'); glow.off(); ball.off(); [dim, orb].forEach(e => e.getAnimations().forEach(a => a.cancel())); call.classList.remove('shut'); root.classList.remove('lock'); hold(false); bye = false; if (src0) src0.focus({ preventScroll: true }); if (back1) { back1 = false; history.back(); } });
+    const leave = () => { if (!call.open || bye) return; bye = true; root.classList.remove('asking'); Call.chime(false); glow.off(); const end = () => { if (call.open) call.close(); }; if (!moving) return end(); call.classList.add('shut'); dim.animate({ opacity: [1, 0] }, { duration: 420, easing: 'ease-in-out', fill: 'forwards' }).finished.then(end, end); orb.animate({ transform: ['none', 'translateY(26%) scale(.55)'], filter: ['blur(0)', 'blur(14px)'], opacity: [1, 0] }, { duration: 340, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }); };
+    call.addEventListener('close', () => { root.classList.remove('full', 'asking'); glow.off(); ball.off(); [dim, orb].forEach(e => e.getAnimations().forEach(a => a.cancel())); call.classList.remove('shut'); root.classList.remove('lock'); hold(false); bye = false; if (src0) src0.focus({ preventScroll: true }); if (back1) { back1 = false; history.back(); } });
     call.addEventListener('cancel', e => { e.preventDefault(); leave(); }); call.addEventListener('click', e => { if (!e.target.closest('a,button')) leave(); }); $('cx').addEventListener('click', leave);
     orb.addEventListener('click', () => { Call.chime(true); beat(); });
     addEventListener('popstate', () => { if (call.open) { back1 = false; leave(); } });
@@ -494,7 +494,7 @@
     Glass.add(bar, { bevel: 30, power: 48, blur: 2.6, dim: .62, split });
     Glass.add($('lens'), { bevel: 46, power: 62, blur: 0, split: 0, light: 1 });
     
-    if (call) new MutationObserver(() => { if (call.open && !call.done) { call.done = true; $$('.ways a').forEach(a => Glass.add(a, { bevel: 26, power: 32, blur: 1.6, dim: .7, split })); } }).observe(call, { attributes: true, attributeFilter: ['open'] });
+    if (call) new MutationObserver(() => { if (call.open && !call.done) { call.done = true; Glass.add($('orb'), { bevel: 58, power: 74, blur: .6, split, dim: 1.35 }); $$('.ways a').forEach(a => Glass.add(a, { bevel: 26, power: 32, blur: 1.6, dim: .7, split })); } }).observe(call, { attributes: true, attributeFilter: ['open'] });
     Glass.add($('head').firstElementChild, { bevel: 15, power: 16, blur: 0, light: 1, split });
     for (const id of ['w-prev', 'w-next']) Glass.add($(id), { bevel: 29, power: 38, blur: 1, dim: .8, split });
     new MutationObserver(() => { if (lb.open && !lb.done) { lb.done = true; Glass.add(lb.querySelector('.lb-n'), { bevel: 32, power: 44, blur: 2.6, dim: .66, split }); Glass.add($('lb-x'), { bevel: 24, power: 30, blur: 1.4 }); } }).observe(lb, { attributes: true, attributeFilter: ['open'] });
