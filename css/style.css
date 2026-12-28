@@ -79,11 +79,13 @@ main{overflow-x:clip}
 #call{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--ivory);overflow:hidden}#call::backdrop{background:none}#call[open]{display:grid;place-items:center}
 /* الصفحة تفضل واضحة ورا التواصل، والضباب على الحواف بس */
 .ck{position:fixed;inset:0;background:radial-gradient(90% 62% at 50% 74%,#060403b0,#06040300),#060403b3}
+/* في آخر الصفحة: نفس صورة الواجهة ورا التواصل */
+.fin .ck{background:radial-gradient(90% 62% at 50% 74%,#060403b0,#06040300),linear-gradient(#060403b3,#060403b3),linear-gradient(180deg,#06040380,#06040300 16%,#06040300 42%,#060403f5 80%),url(../img/hero.webp?v=2) 50.2% -4.5svh/auto 100svh no-repeat,var(--ink)}
 #call::before{--b:clamp(54px,9vmin,120px);content:"";position:fixed;inset:0;pointer-events:none;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);-webkit-mask:linear-gradient(90deg,#000,#0000 var(--b),#0000 calc(100% - var(--b)),#000),linear-gradient(#000,#0000 var(--b),#0000 calc(100% - var(--b)),#000);mask:linear-gradient(90deg,#000,#0000 var(--b),#0000 calc(100% - var(--b)),#000),linear-gradient(#000,#0000 var(--b),#0000 calc(100% - var(--b)),#000);animation:rimin .6s ease-out backwards;transition:opacity .22s}@keyframes rimin{from{opacity:0}}#call.shut::before{opacity:0}
 /* الضوء يوصل لآخر الشاشة: مكان شريط التمرير يختفي والصفحة تفضل بنفس عرضها */
 .full{scrollbar-gutter:auto}.full body{padding-right:var(--gap)}
 /* كلام الواجهة يختفي وقت التواصل عشان ما يزاحمش الزراير، والصورة تفضل واضحة */
-.asking :is(#gl,.name,.role,.cta){opacity:0!important;transition:opacity .35s}
+.asking :is(#gl,.name,.role,.cta,.foot,.bio>div:first-child){opacity:0!important;transition:opacity .35s}
 #edge{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .plain::after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 0 2px #ffe9a8,inset 0 0 34px 6px #ffb90dcc,inset 0 0 110px 10px #ff9d0a80}
 .cz{--o:clamp(140px,21svh,196px);position:relative;align-self:end;display:flex;flex-direction:column;align-items:center;padding:0 26px max(clamp(26px,5.4svh,56px),env(safe-area-inset-bottom));text-align:center}

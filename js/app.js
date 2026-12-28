@@ -465,7 +465,7 @@
     const orb = $('orb'), dim = $('ck'), glow = Call.glow($('edge')), ball = Call.ball($('ball')); let src0 = null, back1 = false, bye = false; call.classList.toggle('plain', !glow.ok); orb.classList.toggle('dull', !ball.ok);
     const beat = () => { glow.beat(); ball.beat(); if (moving) orb.animate({ scale: [1, 1.045, 1] }, { duration: 1200, easing: 'cubic-bezier(.45,0,.25,1)' }); if (moving) orb.querySelectorAll('.dg').forEach(e => e.animate({ filter: [getComputedStyle(e).filter, getComputedStyle(e).filter + ' brightness(1.7)', getComputedStyle(e).filter] }, { duration: 1400, easing: 'ease-out' })); };
     const enter = b => {
-      if (call.open) return; src0 = b; bye = false; Call.chime(true); hold(true); const gap = innerWidth - document.body.offsetWidth; root.classList.add('lock', 'asking'); if (gap > 0) { root.style.setProperty('--gap', gap + 'px'); root.classList.add('full'); } call.classList.remove('shut'); call.showModal(); history.pushState(null, '', '#contact'); back1 = true; orb.focus({ preventScroll: true }); glow.on(!moving); ball.on(!moving);
+      if (call.open) return; src0 = b; bye = false; Call.chime(true); call.classList.toggle('fin', !b); hold(true); const gap = innerWidth - document.body.offsetWidth; root.classList.add('lock', 'asking'); if (gap > 0) { root.style.setProperty('--gap', gap + 'px'); root.classList.add('full'); } call.classList.remove('shut'); call.showModal(); history.pushState(null, '', '#contact'); back1 = true; orb.focus({ preventScroll: true }); glow.on(!moving); ball.on(!moving);
       if (!moving) return; dim.animate({ opacity: [0, 1] }, { duration: 520, easing: 'ease-out' });
       orb.animate({ transform: ['translateY(38%) scale(.4)', 'none'], filter: ['blur(16px)', 'blur(0)'] }, { duration: 1150, easing: SP }); orb.animate({ opacity: [0, 1] }, { duration: 260, easing: 'ease-out' });
     };
@@ -473,6 +473,13 @@
     call.addEventListener('close', () => { root.classList.remove('full', 'asking'); glow.off(); ball.off(); [dim, orb].forEach(e => e.getAnimations().forEach(a => a.cancel())); call.classList.remove('shut'); root.classList.remove('lock'); hold(false); bye = false; if (src0) src0.focus({ preventScroll: true }); if (back1) { back1 = false; history.back(); } });
     call.addEventListener('cancel', e => { e.preventDefault(); leave(); }); call.addEventListener('click', e => { if (!e.target.closest('a,button')) leave(); }); $('cx').addEventListener('click', leave);
     orb.addEventListener('click', () => { Call.chime(true); beat(); });
+    // آخر الصفحة: التواصل يطلع لوحده مرة، ويستنى الزائر يبعد عن الآخر قبل ما يطلع تاني. والسحب لفوق يقفله
+    let armed = false, y0 = null; const ends = () => { const left = root.scrollHeight - innerHeight - scrollY; if (left > innerHeight * .5) armed = true; else if (left < 24 && armed && !call.open && !document.querySelector('dialog[open]')) { armed = false; enter(null); } };
+    addEventListener('scroll', ends, { passive: true });
+    const up = () => { if (call.open && !src0) leave(); };
+    call.addEventListener('wheel', e => { if (e.deltaY < -4) up(); }, { passive: true });
+    call.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true }); call.addEventListener('touchmove', e => { if (y0 !== null && e.touches[0].clientY - y0 > 56) { y0 = null; up(); } }, { passive: true });
+    call.addEventListener('keydown', e => { if (['ArrowUp', 'PageUp', 'Home'].includes(e.key)) up(); });
     addEventListener('popstate', () => { if (call.open) { back1 = false; leave(); } });
     $$('[data-ask]').forEach(a => a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (dock.contains(a)) unfold(false); enter(a); }));
   }

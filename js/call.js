@@ -69,6 +69,7 @@ void main(){
     if (up) { const n = ac.createBufferSource(), b = ac.createBuffer(1, Math.floor(ac.sampleRate * .7), ac.sampleRate), d = b.getChannelData(0), f = ac.createBiquadFilter(), a = ac.createGain(); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; n.buffer = b; f.type = 'bandpass'; f.Q.value = 1.1; f.frequency.setValueAtTime(320, t); f.frequency.exponentialRampToValueAtTime(3200, t + .5); a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(.09, t + .2); a.gain.linearRampToValueAtTime(0, t + .68); n.connect(f); f.connect(a); a.connect(bus); n.start(t); }
   };
   let ac = null;
-  const chime = up => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const go = () => score(ac, ac.destination, ac.currentTime + .02, up); if (ac.state === 'running') go(); else ac.resume().then(go, () => {}); } catch (e) { /* بدون صوت */ } };
+  // المتصفح يمنع الصوت قبل أول لمسة من الزائر، فنسكت بدل ما النغمة تطلع متأخرة
+  const chime = up => { if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const go = () => score(ac, ac.destination, ac.currentTime + .02, up); if (ac.state === 'running') go(); else ac.resume().then(go, () => {}); } catch (e) { /* بدون صوت */ } };
   return { glow, ball, chime, score };
 })();
